@@ -463,7 +463,125 @@ const TOURS = [
   }
 ];
 
+const SUPABASE_CONFIG = {
+  url: "https://lfnflqvuuutlgwjruykl.supabase.co",
+  key: "sb_publishable_WkrvxKiT6otbPUPkXhdMMg_DQXwcvtc"
+};
+
+window.SUPABASE_CONFIG = SUPABASE_CONFIG;
+
+async function supabaseFetch(path, options = {}) {
+  const headers = {
+    apikey: SUPABASE_CONFIG.key,
+    ...(options.headers || {})
+  };
+  const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${path}`, {
+    cache: "no-store",
+    ...options,
+    headers
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Supabase error ${res.status}: ${errText}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+window.supabaseFetch = supabaseFetch;
+
+async function loadFromSupabase() {
+  const [airlinesRows, airportsRows, flightRows, tourRows, itineraryRows] = await Promise.all([
+    supabaseFetch("airlines?select=id,name,logo,tagline"),
+    supabaseFetch("airports?select=code,city,label"),
+    supabaseFetch("flights?select=*"),
+    supabaseFetch("tours?select=*"),
+    supabaseFetch("tour_itineraries?select=tour_id,day_label,title,description,day_order&order=tour_id.asc,day_order.asc")
+  ]);
+
+  if (!Array.isArray(airlinesRows) || !airlinesRows.length) {
+    return false;
+  }
+
+  const airlineMap = Object.fromEntries(airlinesRows.map((a) => [a.id, a]));
+  const airportMap = Object.fromEntries((airportsRows || []).map((a) => [a.code, a.city]));
+
+  const itinerariesByTour = {};
+  (itineraryRows || []).forEach((ir) => {
+    if (!itinerariesByTour[ir.tour_id]) itinerariesByTour[ir.tour_id] = [];
+    itinerariesByTour[ir.tour_id].push({
+      day: ir.day_label,
+      title: ir.title,
+      desc: ir.description
+    });
+  });
+
+  const flights = (flightRows || []).map((r) => {
+    const al = airlineMap[r.airline_id] || {};
+    return {
+      id: r.id,
+      airline: al.name || r.airline_id,
+      airlineLogo: al.logo || "",
+      flightNumber: r.flight_number,
+      fromCode: r.from_code,
+      fromCity: airportMap[r.from_code] || r.from_code,
+      toCode: r.to_code,
+      toCity: airportMap[r.to_code] || r.to_code,
+      departDate: r.depart_date,
+      departTime: r.depart_time,
+      arriveTime: r.arrive_time,
+      duration: r.duration,
+      tripType: r.trip_type,
+      stopType: r.stop_type,
+      aircraft: r.aircraft,
+      services: Array.isArray(r.services_json) ? r.services_json : [],
+      cabinClasses: Array.isArray(r.cabin_classes_json) ? r.cabin_classes_json : [],
+      prices: {
+        economy: Number(r.price_economy),
+        business: Number(r.price_business)
+      }
+    };
+  });
+
+  const tours = (tourRows || []).map((r) => {
+    const al = airlineMap[r.airline_id] || {};
+    return {
+      id: r.id,
+      title: r.title,
+      thumbnail: r.thumbnail,
+      travelAgency: r.travel_agency,
+      airline: al.name || r.airline_id,
+      airlineLogo: al.logo || "",
+      duration: r.duration,
+      fromCity: r.from_city,
+      toCity: r.to_city,
+      departDate: r.depart_date,
+      departTime: r.depart_time,
+      flightDuration: r.flight_duration,
+      aircraft: r.aircraft,
+      price: Number(r.price),
+      services: Array.isArray(r.services_json) ? r.services_json : [],
+      itinerary: itinerariesByTour[r.id] || []
+    };
+  });
+
+  AIRLINES.splice(0, AIRLINES.length, ...airlinesRows);
+  if (Array.isArray(airportsRows) && airportsRows.length) {
+    AIRPORTS.splice(0, AIRPORTS.length, ...airportsRows);
+  }
+  if (flights.length) FLIGHTS.splice(0, FLIGHTS.length, ...flights);
+  if (tours.length) TOURS.splice(0, TOURS.length, ...tours);
+  return true;
+}
+
 async function loadAppData() {
+  try {
+    const loaded = await loadFromSupabase();
+    if (loaded) return;
+  } catch (err) {
+    console.warn("Không thể tải dữ liệu từ Supabase, thử fallback local API.", err);
+  }
+
   if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
     return;
   }

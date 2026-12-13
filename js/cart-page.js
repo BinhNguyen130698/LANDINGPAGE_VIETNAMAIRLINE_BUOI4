@@ -109,7 +109,53 @@ document.addEventListener("DOMContentLoaded", () => {
       const customerEmail = document.getElementById("custEmail").value.trim();
 
       let bookingCode = "VNA-" + Math.floor(100000 + Math.random() * 900000);
-      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      let savedToSupabase = false;
+
+      if (typeof window.supabaseFetch === "function") {
+        try {
+          const insertedBookings = await window.supabaseFetch("bookings", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Prefer: "return=representation"
+            },
+            body: JSON.stringify({
+              booking_code: bookingCode,
+              customer_name: customerName,
+              customer_phone: customerPhone,
+              customer_email: customerEmail,
+              total_amount: totalPrice
+            })
+          });
+
+          const bookingId = insertedBookings && insertedBookings[0] && insertedBookings[0].id;
+          if (bookingId) {
+            const bookingItems = cart.map((item) => ({
+              booking_id: bookingId,
+              item_type: item.type || "flight",
+              item_ref_id: String(item.id || ""),
+              title: item.title || "",
+              fare_class: item.fareClass || "Tiêu chuẩn",
+              unit_price: Number(item.unitPrice),
+              quantity: Number(item.quantity)
+            }));
+
+            await window.supabaseFetch("booking_items", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Prefer: "return=minimal"
+              },
+              body: JSON.stringify(bookingItems)
+            });
+            savedToSupabase = true;
+          }
+        } catch (err) {
+          console.warn("Lỗi lưu đặt chỗ lên Supabase:", err);
+        }
+      }
+
+      if (!savedToSupabase && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
         try {
           const res = await fetch("/api/bookings", {
             method: "POST",
