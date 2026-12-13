@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64">
+  <rect width="220" height="64" rx="8" fill="#FFFFFF"/>
+  <path d="M28 44 L44 16 L54 16 L40 44 Z" fill="#F59E0B"/>
+  <path d="M42 44 L54 22 L62 22 L51 44 Z" fill="#006494"/>
+  <text x="72" y="37" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#003B5C">SINGAPORE</text>
+  <text x="72" y="50" font-family="Arial, sans-serif" font-size="10" letter-spacing="2" fill="#D97706">AIRLINES</text>
+</svg>

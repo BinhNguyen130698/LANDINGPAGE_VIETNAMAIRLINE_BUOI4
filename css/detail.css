@@ -1,0 +1,341 @@
+/* Detail Pages (Flight Detail & Tour Detail) */
+.detail-container {
+  padding: 32px 0 0;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.breadcrumb a {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Flight Summary Banner */
+.flight-summary-card {
+  padding: 24px 28px;
+  margin-bottom: 28px;
+}
+
+.summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.summary-airline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.summary-airline img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.summary-item label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.summary-item strong {
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+/* Fare Class Selection (Economy vs Business) */
+.fare-section-title {
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.fare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.fare-card {
+  padding: 24px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--border);
+}
+
+.fare-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.fare-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fare-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fare-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.fare-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.fare-perk {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.fare-perk.included {
+  color: var(--text-primary);
+}
+
+.fare-perk.excluded {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+
+.fare-select-indicator {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--bg);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.fare-card.selected .fare-select-indicator {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+/* Booking Action Bar */
+.booking-action-bar {
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: var(--surface);
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.qty-value {
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+}
+
+.total-price-box {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.total-amount {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Tour Detail Layout */
+.tour-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+.tour-hero-img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.tour-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tour-title-main {
+  font-size: 28px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.tour-flight-box {
+  padding: 20px 24px;
+  margin: 24px 0;
+  background: var(--surface);
+}
+
+.tour-flight-box h3 {
+  font-size: 17px;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+/* Itinerary Accordion */
+.itinerary-section {
+  margin-top: 28px;
+}
+
+.itinerary-section h3 {
+  font-size: 21px;
+  margin-bottom: 16px;
+}
+
+.itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.itinerary-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.itinerary-trigger {
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.itinerary-trigger span.day-tag {
+  color: var(--primary);
+  margin-right: 8px;
+}
+
+.itinerary-body {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  display: none;
+}
+
+.itinerary-item.open .itinerary-body {
+  display: block;
+}
+
+.sticky-booking-card {
+  padding: 24px;
+  position: sticky;
+  top: 92px;
+}
+
+.sticky-booking-card .price-big {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 8px 0 18px;
+}
+
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tour-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky-booking-card {
+    position: static;
+  }
+}

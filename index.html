@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vietnam Airlines — Đặt Vé Máy Bay & Tour Du Lịch</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="images/Vietnamairline.png" alt="Vietnam Airlines Logo" />
+        <span>Vietnam Airlines</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Trang chủ</a>
+        <a href="flights.html" class="nav-link">Chuyến bay</a>
+        <a href="tours.html" class="nav-link">Tour du lịch</a>
+        <a href="cart.html" class="nav-link cart-link">
+          Giỏ hàng <span class="cart-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Flight Search -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-header">
+          <h1>Khám Phá Thế Giới Cùng Vietnam Airlines</h1>
+          <p>Đặt vé máy bay nhanh chóng, lựa chọn hàng trăm chuyến bay và tour du lịch trọn gói với mức giá ưu đãi nhất.</p>
+        </div>
+
+        <div class="search-card">
+          <div class="trip-type-tabs">
+            <label class="trip-radio">
+              <input type="radio" name="tripType" value="roundtrip" checked />
+              <span>Vé khứ hồi</span>
+            </label>
+            <label class="trip-radio">
+              <input type="radio" name="tripType" value="oneway" />
+              <span>Vé một chiều</span>
+            </label>
+          </div>
+
+          <form id="homeSearchForm" class="search-form-grid">
+            <div class="form-group">
+              <label for="fromSelect">Điểm xuất phát</label>
+              <select id="fromSelect" class="form-control" required></select>
+            </div>
+
+            <button type="button" id="swapAirportsBtn" class="swap-btn" title="Hoán đổi điểm đi/đến">⇄</button>
+
+            <div class="form-group">
+              <label for="toSelect">Điểm đến</label>
+              <select id="toSelect" class="form-control" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="departDate">Ngày đi</label>
+              <input type="date" id="departDate" class="form-control" required />
+            </div>
+
+            <div class="form-group" id="returnDateGroup">
+              <label for="returnDate">Ngày về</label>
+              <input type="date" id="returnDate" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-primary search-submit-btn">Tìm Kiếm</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Featured Tours -->
+    <section class="home-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Tour Du Lịch Nổi Bật</h2>
+            <p>8 hành trình được yêu thích nhất kết hợp vé máy bay và nghỉ dưỡng trọn gói</p>
+          </div>
+          <a href="tours.html" class="section-link">Xem tất cả tour →</a>
+        </div>
+        <div id="homeToursGrid" class="tours-grid-home"></div>
+      </div>
+    </section>
+
+    <!-- Partner Airlines -->
+    <section class="home-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Các Hãng Hàng Không Đồng Hành</h2>
+            <p>Chọn hãng hàng không yêu thích để xem ngay các chuyến bay đang mở bán</p>
+          </div>
+          <a href="flights.html" class="section-link">Xem tất cả chuyến bay →</a>
+        </div>
+        <div id="homeAirlinesGrid" class="airlines-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Vietnam Airlines</h4>
+          <p>Sải cánh vươn cao — Đồng hành cùng bạn trên mọi hành trình khám phá Việt Nam và thế giới với dịch vụ hàng không tiêu chuẩn quốc tế.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Liên kết nhanh</h4>
+          <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="flights.html">Tìm chuyến bay</a></li>
+            <li><a href="tours.html">Tour du lịch</a></li>
+            <li><a href="cart.html">Giỏ hàng của bạn</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hỗ trợ khách hàng</h4>
+          <ul>
+            <li><a href="flights.html">Chính sách hành lý</a></li>
+            <li><a href="flights.html">Hoàn & đổi vé</a></li>
+            <li><a href="tours.html">Điều khoản đặt tour</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Liên hệ</h4>
+          <p>Hotline: 1900 1100</p>
+          <p>Email: support@vietnamairlines-travel.vn</p>
+          <p>Địa chỉ: 200 Nguyễn Sơn, Long Biên, Hà Nội</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Vietnam Airlines Travel. Giao diện demo HTML, CSS, JavaScript thuần.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
